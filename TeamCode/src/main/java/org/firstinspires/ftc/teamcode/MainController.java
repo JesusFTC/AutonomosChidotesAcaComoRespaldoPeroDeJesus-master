@@ -5,6 +5,7 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
 import com.seattlesolvers.solverslib.command.InstantCommand;
+import com.seattlesolvers.solverslib.command.button.GamepadButton;
 import com.seattlesolvers.solverslib.command.button.Trigger;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
@@ -66,7 +67,7 @@ public class MainController extends CommandOpMode {
         ).whenActive(new InstantCommand(() -> configureIMU.resetImu()));
 
         new Trigger(() ->
-                driverController.wasJustPressed(GamepadKeys.Button.Y)
+                driverController.wasJustPressed(GamepadKeys.Button.RIGHT_BUMPER)
         ).whenActive(new InstantCommand(() -> {
             boolean newState = !chasisSusbystem.isLockEnabled();
             chasisSusbystem.setLock(newState);
@@ -75,9 +76,15 @@ public class MainController extends CommandOpMode {
         chasisSusbystem.setDefaultCommand(
                 new ChasisCommand(chasisSusbystem, driverController));
 
+        //----------------------------/Intake/----------------------
         new Trigger(() ->
                 driverController.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER) > 0.1
-        ).whenActive(new IntakeCommand(intakeSubsystem, shooterSubsystem, driverController));
+        ).whenActive(new IntakeCommand(intakeSubsystem, shooterSubsystem, driverController, true));
+
+        new Trigger(() ->
+                driverController.getButton(GamepadKeys.Button.LEFT_BUMPER)
+        ).whenActive(new IntakeCommand(intakeSubsystem, shooterSubsystem, driverController, false));
+
 
 
         //----------------------------/Shooter/----------------------

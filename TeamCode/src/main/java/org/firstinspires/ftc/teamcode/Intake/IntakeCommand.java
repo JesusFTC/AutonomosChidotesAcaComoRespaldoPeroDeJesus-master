@@ -14,11 +14,13 @@ public class IntakeCommand extends CommandBase {
     GamepadEx gamepadEx;
     boolean crono = false;
     ElapsedTime timer;
+    boolean isInverted = false;
 
-    public IntakeCommand(IntakeSubsystem intakeSubsystem,ShooterSubsystem shooterSubsystem, GamepadEx gamepadEx) {
+    public IntakeCommand(IntakeSubsystem intakeSubsystem,ShooterSubsystem shooterSubsystem, GamepadEx gamepadEx, boolean Inverted) {
         this.intakeSubsystem = intakeSubsystem;
         this.shooterSubsystem = shooterSubsystem;
         this.gamepadEx = gamepadEx;
+        this.isInverted = Inverted;
         timer = new ElapsedTime();
         addRequirements(intakeSubsystem,shooterSubsystem);
     }
@@ -34,13 +36,16 @@ public class IntakeCommand extends CommandBase {
             timer.startTime();
             crono = true;
         }
-        if (crono || gamepadEx.getButton(GamepadKeys.Button.LEFT_BUMPER)){
+        if (crono){
             intakeSubsystem.reverse();
         }
         else {
             intakeSubsystem.start();
             shooterSubsystem.disablePID();
             shooterSubsystem.setManualPower(-0.6);
+        }
+        if(isInverted){
+            intakeSubsystem.reverse();
         }
     }
     @Override

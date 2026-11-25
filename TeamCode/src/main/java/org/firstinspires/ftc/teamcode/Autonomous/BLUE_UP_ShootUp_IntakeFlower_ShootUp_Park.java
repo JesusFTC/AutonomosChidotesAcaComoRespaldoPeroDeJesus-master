@@ -1,7 +1,7 @@
 /* ============================================================= *
  *                 Turtle Tracer — Auto-Generated                *
  *                                                               *
- *  Version: 2.7.0.                                              *
+ *  Version: 2.7.1.                                              *
  *  Copyright (c) 2026 Matthew Allen                             *
  *                                                               *
  *  THIS FILE IS AUTO-GENERATED — DO NOT EDIT MANUALLY.          *
@@ -25,17 +25,14 @@ import com.pedropathing.paths.interpolator.Interpolator;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
-
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.ConfigureIMU;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(
-  name = "BLUE_DOWN_ShootDown_IntakeHuman_ShootUp_Park",
+  name = "BLUE_UP_ShootUp_IntakeFlower_ShootUp_Park",
   group = "Autonomous"
 )
 @Configurable // Panels
-public class BLUE_DOWN_ShootDown_IntakeHuman_ShootUp extends OpMode {
+public class BLUE_UP_ShootUp_IntakeFlower_ShootUp_Park extends OpMode {
 
   private TelemetryManager panelsTelemetry; // Panels Telemetry instance
   public Follower follower; // Pathing follower instance
@@ -43,18 +40,16 @@ public class BLUE_DOWN_ShootDown_IntakeHuman_ShootUp extends OpMode {
   private int pathState; // Current autonomous path state (state machine)
   private ElapsedTime pathTimer; // Timer for path state machine
   private Paths paths; // Paths defined in the Paths class
-  private ConfigureIMU imu;
 
   @Override
   public void init() {
     panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
     // ...
     panelsTelemetry.debug("Status", "Initialized");
-    panelsTelemetry.debug(imu.getHeading(AngleUnit.DEGREES));
     panelsTelemetry.update(telemetry);
 
     follower = Constants.create(hardwareMap);
-    follower.setPose(p.of(60.250, 9.350, 90.000));
+    follower.setPose(p.of(60.250, 134.700, -90.000));
 
     pathTimer = new ElapsedTime();
     paths = new Paths(follower); // Build paths
@@ -86,29 +81,41 @@ public class BLUE_DOWN_ShootDown_IntakeHuman_ShootUp extends OpMode {
     public Paths(Follower follower) {
       // Max speeds are set through Constants.foresightConfig (Pedro's "Modifying Constants").
       // If the build fails with "cannot find symbol ... foresightConfig", your Constants class needs a public static ForesightConfig foresightConfig that your Follower is built from.
-      line1 = line(p.of(60.250, 9.350, 0.0), p.of(60.250, 107.710, 0.0))
+      line1 = line(
+        p.of(60.250, 134.700, 0.0),
+        p.of(60.250, 121.300, 0.0)
+      ).constant(Math.toRadians(-90));
+
+      line2 = curve(
+        p.of(60.250, 121.300, 0.0),
+        p.of(49.000, 121.300, 0.0),
+        p.of(48.300, 131.090, 0.0)
+      )
         .linear(Math.toRadians(90), Math.toRadians(90))
-        .with(Constants.foresightConfig.maxVelocityConstraint.at(25.0));
+        .with(Constants.foresightConfig.maxVelocityConstraint.at(15.0));
 
-      line2 = line(p.of(60.250, 107.710, 0.0), p.of(15.937, 107.710, 0.0))
-        .linear(Math.toRadians(180), Math.toRadians(180))
+      line3 = curve(
+        p.of(48.300, 131.090, 0.0),
+        p.of(49.000, 121.300, 0.0),
+        p.of(60.250, 121.300, 0.0)
+      )
+        .constant(Math.toRadians(90))
         .with(Constants.foresightConfig.maxVelocityConstraint.at(20.0));
 
-      line3 = line(p.of(15.937, 107.710, 0.0), p.of(60.000, 107.710, 0.0))
-        .linear(Math.toRadians(180), Math.toRadians(180))
-        .with(Constants.foresightConfig.maxVelocityConstraint.at(25.0));
+      line4 = line(
+        p.of(60.250, 121.300, 0.0),
+        p.of(60.250, 134.700, 0.0)
+      ).constant(Math.toRadians(-90));
 
-      line4 = line(p.of(60.000, 107.710, 0.0), p.of(60.000, 134.600, 0.0))
-        .linear(Math.toRadians(-90), Math.toRadians(-90))
-        .with(Constants.foresightConfig.maxVelocityConstraint.at(20.0));
+      line5 = line(
+        p.of(60.250, 134.700, 0.0),
+        p.of(60.250, 124.794, 0.0)
+      ).constant(Math.toRadians(-90));
 
-      line5 = line(p.of(60.000, 134.600, 0.0), p.of(60.000, 124.114, 0.0))
-        .linear(Math.toRadians(-90), Math.toRadians(-90))
-        .with(Constants.foresightConfig.maxVelocityConstraint.at(10.0));
-
-      line6 = line(p.of(60.000, 124.114, 0.0), p.of(9.700, 124.114, 0.0))
-        .linear(Math.toRadians(-90), Math.toRadians(-90))
-        .with(Constants.foresightConfig.maxVelocityConstraint.at(25.0));
+      line6 = line(
+        p.of(60.250, 124.794, 0.0),
+        p.of(10.280, 124.794, 0.0)
+      ).constant(Math.toRadians(-90));
     }
   }
 
@@ -118,35 +125,28 @@ public class BLUE_DOWN_ShootDown_IntakeHuman_ShootUp extends OpMode {
         setPathState(1);
         break;
       case 1:
-        if (pathTimer.milliseconds() > 4000) {
+        if (pathTimer.milliseconds() > 8000) {
           setPathState(2);
         }
         break;
       case 2:
-        follower.follow(paths.line1);
         setPathState(3);
         break;
       case 3:
-        if (!follower.isBusy()) {
+        if (pathTimer.milliseconds() > 4000) {
           setPathState(4);
         }
         break;
       case 4:
-        follower.hold(follower.pose().withHeading(3.142));
-        follower.algorithm().reset();
         setPathState(5);
         break;
       case 5:
-        if (
-          Math.abs(
-            com.pedropathing.utils.Angle.error(follower.pose().heading(), 3.142)
-          ) < 0.01
-        ) {
+        if (pathTimer.milliseconds() > 500) {
           setPathState(6);
         }
         break;
       case 6:
-        follower.follow(paths.line2);
+        follower.follow(paths.line1);
         setPathState(7);
         break;
       case 7:
@@ -155,15 +155,21 @@ public class BLUE_DOWN_ShootDown_IntakeHuman_ShootUp extends OpMode {
         }
         break;
       case 8:
+        follower.hold(follower.pose().withHeading(1.571));
+        follower.algorithm().reset();
         setPathState(9);
         break;
       case 9:
-        if (pathTimer.milliseconds() > 2500) {
+        if (
+          Math.abs(
+            com.pedropathing.utils.Angle.error(follower.pose().heading(), 1.571)
+          ) < 0.01
+        ) {
           setPathState(10);
         }
         break;
       case 10:
-        follower.follow(paths.line3);
+        follower.follow(paths.line2);
         setPathState(11);
         break;
       case 11:
@@ -172,24 +178,15 @@ public class BLUE_DOWN_ShootDown_IntakeHuman_ShootUp extends OpMode {
         }
         break;
       case 12:
-        follower.hold(follower.pose().withHeading(-1.571));
-        follower.algorithm().reset();
         setPathState(13);
         break;
       case 13:
-        if (
-          Math.abs(
-            com.pedropathing.utils.Angle.error(
-              follower.pose().heading(),
-              -1.571
-            )
-          ) < 0.01
-        ) {
+        if (pathTimer.milliseconds() > 2500) {
           setPathState(14);
         }
         break;
       case 14:
-        follower.follow(paths.line4);
+        follower.follow(paths.line3);
         setPathState(15);
         break;
       case 15:
@@ -198,15 +195,24 @@ public class BLUE_DOWN_ShootDown_IntakeHuman_ShootUp extends OpMode {
         }
         break;
       case 16:
+        follower.hold(follower.pose().withHeading(-1.571));
+        follower.algorithm().reset();
         setPathState(17);
         break;
       case 17:
-        if (pathTimer.milliseconds() > 4000) {
+        if (
+          Math.abs(
+            com.pedropathing.utils.Angle.error(
+              follower.pose().heading(),
+              -1.571
+            )
+          ) < 0.01
+        ) {
           setPathState(18);
         }
         break;
       case 18:
-        follower.follow(paths.line5);
+        follower.follow(paths.line4);
         setPathState(19);
         break;
       case 19:
@@ -215,15 +221,32 @@ public class BLUE_DOWN_ShootDown_IntakeHuman_ShootUp extends OpMode {
         }
         break;
       case 20:
-        follower.follow(paths.line6);
         setPathState(21);
         break;
       case 21:
-        if (!follower.isBusy()) {
+        if (pathTimer.milliseconds() > 4000) {
           setPathState(22);
         }
         break;
       case 22:
+        follower.follow(paths.line5);
+        setPathState(23);
+        break;
+      case 23:
+        if (!follower.isBusy()) {
+          setPathState(24);
+        }
+        break;
+      case 24:
+        follower.follow(paths.line6);
+        setPathState(25);
+        break;
+      case 25:
+        if (!follower.isBusy()) {
+          setPathState(26);
+        }
+        break;
+      case 26:
         requestOpModeStop();
         pathState = -1;
         break;

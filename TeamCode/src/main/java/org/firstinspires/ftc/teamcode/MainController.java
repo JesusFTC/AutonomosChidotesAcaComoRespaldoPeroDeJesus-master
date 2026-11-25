@@ -12,6 +12,8 @@ import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.Chasis.ChasisCommand;
 import org.firstinspires.ftc.teamcode.Chasis.ChasisSusbystem;
+import org.firstinspires.ftc.teamcode.ChasisPruebas.ChasisPruebasCommand;
+import org.firstinspires.ftc.teamcode.ChasisPruebas.ChasisPruebasSubsystem;
 import org.firstinspires.ftc.teamcode.Intake.IntakeCommand;
 import org.firstinspires.ftc.teamcode.Intake.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.Intake.servo.IntakeServoCommand;
@@ -30,6 +32,7 @@ public class MainController extends CommandOpMode {
     GamepadEx mechanismController;
 
     ChasisSusbystem chasisSusbystem;
+    ChasisPruebasSubsystem chasisPruebasSubsystem;
 
     IntakeSubsystem intakeSubsystem;
     ShooterSubsystem shooterSubsystem;
@@ -48,6 +51,7 @@ public class MainController extends CommandOpMode {
         //----------------------------/Subsystems/----------------------
 
         configureIMU = new ConfigureIMU(hardwareMap);
+        chasisPruebasSubsystem = new ChasisPruebasSubsystem(hardwareMap);
         chasisSusbystem = new ChasisSusbystem(hardwareMap, configureIMU);
         intakeSubsystem = new IntakeSubsystem(hardwareMap);
         shooterSubsystem = new ShooterSubsystem(hardwareMap);
@@ -75,22 +79,35 @@ public class MainController extends CommandOpMode {
         chasisSusbystem.setDefaultCommand(
                 new ChasisCommand(chasisSusbystem, driverController));
 
-        new Trigger(() ->
-                driverController.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER) > 0.1
-        ).whenActive(new IntakeCommand(intakeSubsystem, shooterSubsystem, driverController));
+//        chasisPruebasSubsystem.setDefaultCommand(
+//                  new ChasisPruebasCommand(chasisPruebasSubsystem, driverController));
+
+
+        //----------------------------/Intake/----------------------
+                new Trigger(() ->
+                        driverController.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER) > 0.1
+                ).whenActive(new IntakeCommand(intakeSubsystem, shooterSubsystem, driverController, false));
+
+                new Trigger(() ->
+                        driverController.getButton(GamepadKeys.Button.LEFT_BUMPER)
+                ).whileActiveContinuous(new IntakeCommand(intakeSubsystem, shooterSubsystem, driverController, true));
 
 
         //----------------------------/Shooter/----------------------
 
-        new Trigger(() ->
-                mechanismController.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER) > 0.1
-        ).whileActiveContinuous(new ShooterCommand(shooterSubsystem, intakeSubsystem, mechanismController));
+//        new Trigger(() ->
+//                mechanismController.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER) > 0.1
+//        ).whileActiveContinuous(new ShooterCommand(shooterSubsystem, intakeSubsystem, mechanismController));
 
-        new InstantCommand(() -> shooterSubsystem.setTargetVelocity(0), shooterSubsystem);
+        new Trigger(() ->
+                  driverController.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER) > 0.1
+          ).whileActiveContinuous(new ShooterCommand(shooterSubsystem, intakeSubsystem, driverController));
+
+                new InstantCommand(() -> shooterSubsystem.setTargetVelocity(0), shooterSubsystem);
 
         //----------------------------/Servo FLOWER/----------------------
         new Trigger(() ->
-                driverController.isDown(GamepadKeys.Button.B)
+                driverController.getButton(GamepadKeys.Button.B)
         ).whileActiveContinuous(new IntakeServoCommand(intakeServoSubsystem, driverController)
         );
     }

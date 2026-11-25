@@ -34,7 +34,7 @@ public class IntakeAutonomousCommand extends CommandBase {
         if (timer.milliseconds() < 3000) {
             intakeSubsystem.start();
             shooterSubsystem.disablePID();
-            shooterSubsystem.setManualPower(-0.3);
+//            shooterSubsystem.setManualPower(-0.3);
         }
         else {
             if (reversetimer.milliseconds() < 100){
@@ -44,8 +44,7 @@ public class IntakeAutonomousCommand extends CommandBase {
             else {
                 intakeSubsystem.stop();
                 shooterSubsystem.disablePID();
-                shooterSubsystem.setManualPower(0);
-                intakeSubsystem.stop();
+                shooterSubsystem.stop();
                 //timer.reset();
             }
         }

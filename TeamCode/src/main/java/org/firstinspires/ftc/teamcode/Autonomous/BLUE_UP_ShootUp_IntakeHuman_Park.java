@@ -40,14 +40,12 @@ public class BLUE_UP_ShootUp_IntakeHuman_Park extends OpMode {
   private int pathState; // Current autonomous path state (state machine)
   private ElapsedTime pathTimer; // Timer for path state machine
   private Paths paths; // Paths defined in the Paths class
-  private ConfigureIMU imu;
 
   @Override
   public void init() {
     panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
     // ...
     panelsTelemetry.debug("Status", "Initialized");
-    panelsTelemetry.debug(imu.getHeading(AngleUnit.DEGREES));
     panelsTelemetry.update(telemetry);
 
     follower = Constants.create(hardwareMap);

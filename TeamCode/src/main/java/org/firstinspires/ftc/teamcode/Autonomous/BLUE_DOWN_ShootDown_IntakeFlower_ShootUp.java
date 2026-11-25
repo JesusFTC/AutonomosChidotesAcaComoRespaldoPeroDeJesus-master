@@ -51,7 +51,6 @@ public class BLUE_DOWN_ShootDown_IntakeFlower_ShootUp extends OpMode {
     panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
     // ...
     panelsTelemetry.debug("Status", "Initialized");
-    panelsTelemetry.debug(imu.getHeading(AngleUnit.DEGREES));
     panelsTelemetry.update(telemetry);
 
     follower = Constants.create(hardwareMap);

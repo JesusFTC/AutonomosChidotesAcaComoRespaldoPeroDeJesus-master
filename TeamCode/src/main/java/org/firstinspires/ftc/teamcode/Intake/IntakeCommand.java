@@ -13,12 +13,14 @@ public class IntakeCommand extends CommandBase {
     private final ShooterSubsystem shooterSubsystem;
     GamepadEx gamepadEx;
     boolean crono = false;
+    boolean isInverted;
     ElapsedTime timer;
 
-    public IntakeCommand(IntakeSubsystem intakeSubsystem,ShooterSubsystem shooterSubsystem, GamepadEx gamepadEx) {
+    public IntakeCommand(IntakeSubsystem intakeSubsystem,ShooterSubsystem shooterSubsystem, GamepadEx gamepadEx, boolean isinverted) {
         this.intakeSubsystem = intakeSubsystem;
         this.shooterSubsystem = shooterSubsystem;
         this.gamepadEx = gamepadEx;
+        this.isInverted = isinverted;
         timer = new ElapsedTime();
         addRequirements(intakeSubsystem,shooterSubsystem);
     }
@@ -29,18 +31,24 @@ public class IntakeCommand extends CommandBase {
 
     @Override
     public void execute(){
-        if (gamepadEx.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER) < 0.1 && !crono){
-            timer.reset();
-            timer.startTime();
-            crono = true;
+        if (!isInverted) {
+            if (gamepadEx.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER) < 0.1 && !crono) {
+                timer.reset();
+                timer.startTime();
+                crono = true;
+            }
+            if (crono) {
+                intakeSubsystem.reverse();
+            } else {
+                intakeSubsystem.start();
+                shooterSubsystem.disablePID();
+                shooterSubsystem.setManualPower(-0.6);
+            }
         }
-        if (crono || gamepadEx.getButton(GamepadKeys.Button.LEFT_BUMPER)){
+        if(isInverted){
             intakeSubsystem.reverse();
-        }
-        else {
-            intakeSubsystem.start();
-            shooterSubsystem.disablePID();
             shooterSubsystem.setManualPower(-0.6);
+            timer.reset();
         }
     }
     @Override
@@ -49,7 +57,6 @@ public class IntakeCommand extends CommandBase {
         intakeSubsystem.stop();
         shooterSubsystem.disablePID();
         shooterSubsystem.setManualPower(0);
-        intakeSubsystem.stop();
         crono = false;
     }
 

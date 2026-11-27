@@ -83,27 +83,27 @@ public class BLUE_UP_ShootUp_IntakeFlower_ShootUp_Park extends OpMode {
       // If the build fails with "cannot find symbol ... foresightConfig", your Constants class needs a public static ForesightConfig foresightConfig that your Follower is built from.
       line1 = line(
         p.of(60.250, 134.700, 0.0),
-        p.of(60.250, 121.300, 0.0)
+        p.of(60.250, 119.204, 0.0)
       ).constant(Math.toRadians(-90));
 
       line2 = curve(
-        p.of(60.250, 121.300, 0.0),
+        p.of(60.250, 119.204, 0.0),
         p.of(49.000, 121.300, 0.0),
-        p.of(48.300, 131.090, 0.0)
+        p.of(49.000, 128.460, 0.0)
       )
-        .linear(Math.toRadians(90), Math.toRadians(90))
+        .constant(Math.toRadians(90))
         .with(Constants.foresightConfig.maxVelocityConstraint.at(15.0));
 
       line3 = curve(
-        p.of(48.300, 131.090, 0.0),
+        p.of(49.000, 128.460, 0.0),
         p.of(49.000, 121.300, 0.0),
-        p.of(60.250, 121.300, 0.0)
+        p.of(60.250, 119.204, 0.0)
       )
         .constant(Math.toRadians(90))
         .with(Constants.foresightConfig.maxVelocityConstraint.at(20.0));
 
       line4 = line(
-        p.of(60.250, 121.300, 0.0),
+        p.of(60.250, 119.204, 0.0),
         p.of(60.250, 134.700, 0.0)
       ).constant(Math.toRadians(-90));
 

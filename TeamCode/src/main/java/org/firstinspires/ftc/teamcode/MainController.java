@@ -107,7 +107,7 @@ public class MainController extends CommandOpMode {
 
         //----------------------------/Servo FLOWER/----------------------
         new Trigger(() ->
-                driverController.getButton(GamepadKeys.Button.B)
+                driverController.getButton(GamepadKeys.Button.RIGHT_BUMPER)
         ).whileActiveContinuous(new IntakeServoCommand(intakeServoSubsystem, driverController)
         );
     }

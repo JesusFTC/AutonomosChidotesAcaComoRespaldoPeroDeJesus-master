@@ -14,16 +14,16 @@ public class IntakeServoSubsystem extends SubsystemBase {
         servoRight = new ServoEx(hwMap, "ServoRight");
 
         servoRight.setInverted(true);
-
         ServoGroup = new ServoExGroup(servoLeft, servoRight);
-        ServoGroup.set(0.5);
+        ServoGroup.set(0.3);
+        ServoGroup.setInverted(true);
     }
 
     public void start(){
-        ServoGroup.set(0);
+        ServoGroup.set(0.0);
     }
     public void stop(){
-        ServoGroup.set(0.5);
+        ServoGroup.set(0.3);
     }
     public double getPosition(){
         return servoLeft.getRawPosition();

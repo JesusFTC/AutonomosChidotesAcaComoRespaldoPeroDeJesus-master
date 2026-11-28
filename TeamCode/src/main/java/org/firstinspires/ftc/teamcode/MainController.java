@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
+import com.qualcomm.hardware.dfrobot.HuskyLens;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
 import com.seattlesolvers.solverslib.command.InstantCommand;
@@ -10,6 +11,7 @@ import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.teamcode.Camera.CamaraSubsystem;
 import org.firstinspires.ftc.teamcode.Chasis.ChasisCommand;
 import org.firstinspires.ftc.teamcode.Chasis.ChasisSusbystem;
 import org.firstinspires.ftc.teamcode.ChasisPruebas.ChasisPruebasCommand;
@@ -38,6 +40,7 @@ public class MainController extends CommandOpMode {
     ShooterSubsystem shooterSubsystem;
     IntakeServoSubsystem intakeServoSubsystem;
     ConfigureIMU configureIMU;
+    CamaraSubsystem camaraSubsystem;
     Follower follower;
 
     @Override
@@ -53,6 +56,8 @@ public class MainController extends CommandOpMode {
         configureIMU = new ConfigureIMU(hardwareMap);
         chasisPruebasSubsystem = new ChasisPruebasSubsystem(hardwareMap);
         chasisSusbystem = new ChasisSusbystem(hardwareMap, configureIMU);
+
+        camaraSubsystem = new CamaraSubsystem(hardwareMap, telemetry);
         intakeSubsystem = new IntakeSubsystem(hardwareMap);
         shooterSubsystem = new ShooterSubsystem(hardwareMap);
         intakeServoSubsystem = new IntakeServoSubsystem(hardwareMap);

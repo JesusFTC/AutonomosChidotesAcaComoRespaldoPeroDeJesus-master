@@ -1,7 +1,7 @@
 /* ============================================================= *
  *                 Turtle Tracer — Auto-Generated                *
  *                                                               *
- *  Version: 2.7.0.                                              *
+ *  Version: 2.7.1.                                              *
  *  Copyright (c) 2026 Matthew Allen                             *
  *                                                               *
  *  THIS FILE IS AUTO-GENERATED — DO NOT EDIT MANUALLY.          *
@@ -25,14 +25,16 @@ import com.pedropathing.paths.interpolator.Interpolator;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
-
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.ConfigureIMU;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "BLUE_UP_ShootUp_IntakeFlower_Park", group = "Autonomous")
+@Autonomous(
+  name = "Segundo Tip Angular, Con Espera",
+  group = "Autonomous"
+)
 @Configurable // Panels
-public class BLUE_UP_ShootUp_IntakeFlower_Park extends OpMode {
+public class BLUE_UP_ShootUpAngular_IntakeFlower_ShootUpAngular_ParkDown
+  extends OpMode
+{
 
   private TelemetryManager panelsTelemetry; // Panels Telemetry instance
   public Follower follower; // Pathing follower instance
@@ -40,7 +42,6 @@ public class BLUE_UP_ShootUp_IntakeFlower_Park extends OpMode {
   private int pathState; // Current autonomous path state (state machine)
   private ElapsedTime pathTimer; // Timer for path state machine
   private Paths paths; // Paths defined in the Paths class
-  private ConfigureIMU imu;
 
   @Override
   public void init() {
@@ -50,7 +51,7 @@ public class BLUE_UP_ShootUp_IntakeFlower_Park extends OpMode {
     panelsTelemetry.update(telemetry);
 
     follower = Constants.create(hardwareMap);
-    follower.setPose(p.of(60.250, 134.700, -90.000));
+    follower.setPose(p.of(37.000, 134.600, -90.000));
 
     pathTimer = new ElapsedTime();
     paths = new Paths(follower); // Build paths
@@ -78,111 +79,173 @@ public class BLUE_UP_ShootUp_IntakeFlower_Park extends OpMode {
     public Path line4;
 
     public Paths(Follower follower) {
-      // Max speeds are set through Constants.foresightConfig (Pedro's "Modifying Constants").
-      // If the build fails with "cannot find symbol ... foresightConfig", your Constants class needs a public static ForesightConfig foresightConfig that your Follower is built from.
-      line1 = line(p.of(60.250, 134.700, 0.0), p.of(60.250, 124.163, 0.0))
-        .constant(Math.toRadians(-90))
-        .with(Constants.foresightConfig.maxVelocityConstraint.at(10.0));
+      line1 = curve(
+        p.of(37.000, 134.600, 0.0),
+        p.of(37.000, 111.147, 0.0),
+        p.of(48.400, 115.082, 0.0)
+      ).constant(Math.toRadians(-90));
 
-      line2 = line(p.of(60.250, 124.163, 0.0), p.of(50.499, 124.163, 0.0))
-        .constant(Math.toRadians(-90))
-        .with(Constants.foresightConfig.maxVelocityConstraint.at(20.0));
+      line2 = line(
+        p.of(48.400, 115.082, 0.0),
+        p.of(48.400, 129.263, 0.0)
+      ).constant(Math.toRadians(90));
 
-      line3 = line(p.of(50.499, 124.163, 0.0), p.of(49.000, 131.468, 0.0))
-        .constant(Math.toRadians(90))
-        .with(Constants.foresightConfig.maxVelocityConstraint.at(15.0));
+      line3 = line(
+        p.of(48.400, 129.263, 0.0),
+        p.of(48.400, 115.082, 0.0)
+      ).constant(Math.toRadians(90));
 
-      line4 = line(p.of(49.000, 131.468, 0.0), p.of(9.400, 124.000, 0.0))
-        .constant(Math.toRadians(90))
-        .with(Constants.foresightConfig.maxVelocityConstraint.at(20.0));
+      line4 = line(
+        p.of(48.400, 115.082, 0.0),
+        p.of(10.000, 92.000, 0.0)
+      ).constant(Math.toRadians(-90));
     }
   }
 
   public int autonomousPathUpdate() {
     switch (pathState) {
       case 0:
+        follower.follow(paths.line1);
         setPathState(1);
         break;
       case 1:
-        if (pathTimer.milliseconds() > 8000) {
+        if (!follower.isBusy()) {
           setPathState(2);
         }
         break;
       case 2:
+        follower.hold(follower.pose().withHeading(-1.047));
+        follower.algorithm().reset();
         setPathState(3);
         break;
       case 3:
-        if (pathTimer.milliseconds() > 4000) {
+        if (
+          Math.abs(
+            com.pedropathing.utils.Angle.error(
+              follower.pose().heading(),
+              -1.047
+            )
+          ) < 0.01
+        ) {
           setPathState(4);
         }
         break;
       case 4:
-        follower.follow(paths.line1);
         setPathState(5);
         break;
       case 5:
-        if (!follower.isBusy()) {
+        if (pathTimer.milliseconds() > 5000) {
           setPathState(6);
         }
         break;
       case 6:
-        follower.follow(paths.line2);
         setPathState(7);
         break;
       case 7:
-        if (!follower.isBusy()) {
+        if (pathTimer.milliseconds() > 3000) {
           setPathState(8);
         }
         break;
       case 8:
+        follower.hold(follower.pose().withHeading(1.571));
+        follower.algorithm().reset();
         setPathState(9);
         break;
       case 9:
-        if (pathTimer.milliseconds() > 500) {
-          setPathState(10);
-        }
-        break;
-      case 10:
-        follower.hold(follower.pose().withHeading(1.571));
-        follower.algorithm().reset();
-        setPathState(11);
-        break;
-      case 11:
         if (
           Math.abs(
             com.pedropathing.utils.Angle.error(follower.pose().heading(), 1.571)
           ) < 0.01
         ) {
+          setPathState(10);
+        }
+        break;
+      case 10:
+        follower.follow(paths.line2);
+        setPathState(11);
+        break;
+      case 11:
+        if (!follower.isBusy()) {
           setPathState(12);
         }
         break;
       case 12:
-        follower.follow(paths.line3);
         setPathState(13);
         break;
       case 13:
-        if (!follower.isBusy()) {
+        if (pathTimer.milliseconds() > 3000) {
           setPathState(14);
         }
         break;
       case 14:
+        follower.follow(paths.line3);
         setPathState(15);
         break;
       case 15:
-        if (pathTimer.milliseconds() > 3000) {
+        if (!follower.isBusy()) {
           setPathState(16);
         }
         break;
       case 16:
-        follower.follow(paths.line4);
+        follower.hold(follower.pose().withHeading(-1.047));
+        follower.algorithm().reset();
         setPathState(17);
         break;
       case 17:
-        if (!follower.isBusy()) {
+        if (
+          Math.abs(
+            com.pedropathing.utils.Angle.error(
+              follower.pose().heading(),
+              -1.047
+            )
+          ) < 0.01
+        ) {
           setPathState(18);
         }
         break;
       case 18:
+        setPathState(19);
+        break;
+      case 19:
+        if (pathTimer.milliseconds() > 5000) {
+          setPathState(20);
+        }
+        break;
+      case 20:
+        setPathState(21);
+        break;
+      case 21:
+        if (pathTimer.milliseconds() > 3000) {
+          setPathState(22);
+        }
+        break;
+      case 22:
+        follower.hold(follower.pose().withHeading(-1.571));
+        follower.algorithm().reset();
+        setPathState(23);
+        break;
+      case 23:
+        if (
+          Math.abs(
+            com.pedropathing.utils.Angle.error(
+              follower.pose().heading(),
+              -1.571
+            )
+          ) < 0.01
+        ) {
+          setPathState(24);
+        }
+        break;
+      case 24:
+        follower.follow(paths.line4);
+        setPathState(25);
+        break;
+      case 25:
+        if (!follower.isBusy()) {
+          setPathState(26);
+        }
+        break;
+      case 26:
         requestOpModeStop();
         pathState = -1;
         break;

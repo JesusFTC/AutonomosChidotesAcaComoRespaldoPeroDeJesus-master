@@ -28,7 +28,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(
-  name = "BLUE_DOWN_ShootDown_IntakeFlower_ShootUp_IntakeFlower_Park",
+  name = "Primer y Segundo Tip",
   group = "Autonomous"
 )
 @Configurable // Panels

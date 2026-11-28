@@ -9,11 +9,15 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 public class CamaraSubsystem extends SubsystemBase {
     private HuskyLens huskyLens;
     private Telemetry telemetria;
+    private int aprilValue = 0;
 
     public CamaraSubsystem(HardwareMap hwMap, Telemetry telemetry){
         this.telemetria = telemetry;
         huskyLens = hwMap.get(HuskyLens.class, "huskylens");
         huskyLens.selectAlgorithm(HuskyLens.Algorithm.TAG_RECOGNITION);
+    }
+    public int returnAprilValue(){
+        return aprilValue;
     }
 
     @Override
@@ -25,6 +29,7 @@ public class CamaraSubsystem extends SubsystemBase {
 
         for (int i = 0; i < blocks.length; i++) {
             telemetria.addData("Block", blocks[i].toString());
+            aprilValue = blocks[i].id;
             /*
              * Here inside the FOR loop, you could save or evaluate specific info for the currently recognized Bounding Box:
              * - blocks[i].width and blocks[i].height   (size of box, in pixels)

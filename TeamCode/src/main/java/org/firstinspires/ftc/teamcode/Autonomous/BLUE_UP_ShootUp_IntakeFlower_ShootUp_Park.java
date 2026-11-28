@@ -37,7 +37,7 @@ import org.firstinspires.ftc.teamcode.Shooter.ShooterSubsystem;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(
-  name = "Segundo Tip",
+  name = "Segundo Tip Con Espera",
   group = "Autonomous"
 )
 @Configurable // Panels
@@ -147,6 +147,9 @@ public class BLUE_UP_ShootUp_IntakeFlower_ShootUp_Park extends OpMode {
         break;
       case 1:
         if (pathTimer.milliseconds() > 8000) {
+          setPathState(2);
+        }
+        else if (camaraSubsystem.returnAprilValue() >= 1){
           setPathState(2);
         }
         break;

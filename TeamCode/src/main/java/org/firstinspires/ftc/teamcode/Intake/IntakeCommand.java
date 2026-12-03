@@ -55,7 +55,7 @@ public class IntakeCommand extends CommandBase {
     public void end(boolean interrupted) {
         timer.reset();
         intakeSubsystem.stop();
-        shooterSubsystem.disablePID();
+        shooterSubsystem.enablePID();
         shooterSubsystem.setManualPower(0);
         crono = false;
     }

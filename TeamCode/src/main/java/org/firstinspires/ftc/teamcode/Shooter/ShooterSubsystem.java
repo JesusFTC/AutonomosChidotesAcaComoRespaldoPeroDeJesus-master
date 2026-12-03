@@ -16,7 +16,7 @@ public class ShooterSubsystem extends SubsystemBase {
     private final PIDFController pidController;
     private double targetVelocity = ShooterConfig.targetVelocity;
     private double manualPower = 0;
-    private boolean pidEnabled = false;
+    private boolean pidEnabled = true;
 
     public ShooterSubsystem(HardwareMap hwMap) {
         shooterMotor1 = new MotorEx(hwMap, "ShooterMotorDOWN");
@@ -29,7 +29,7 @@ public class ShooterSubsystem extends SubsystemBase {
         shooterMotor2.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
         shooterMotor2.setRunMode(Motor.RunMode.RawPower);
 
-        pidController = new PIDFController(ShooterConfig.kP, ShooterConfig.kI, ShooterConfig.kD, ShooterConfig.kF);
+        pidController = new PIDController(ShooterConfig.kP, ShooterConfig.kI, ShooterConfig.kD);
     }
 
     public void setTargetVelocity(double tps) {
@@ -52,11 +52,11 @@ public class ShooterSubsystem extends SubsystemBase {
 
     public void start(){
         setTargetVelocity(ShooterConfig.targetVelocity);
-        manualPower = 0.95;
+//        manualPower = 0.95;
     }
     public void stop(){
         setTargetVelocity(0);
-        manualPower = 0;
+//        manualPower = 0;
     }
 
     public double getVelocity() { return shooterMotor1.getVelocity(); }

@@ -32,25 +32,34 @@ public class ShooterCommand extends CommandBase {
 
     @Override
     public void execute() {
-        if (gamepadEx.isDown(GamepadKeys.Button.LEFT_BUMPER)){
-            intakeSubsystem.start();
-        }
-        else {
-            intakeSubsystem.stop();
-        }
+//        if (gamepadEx.isDown(GamepadKeys.Button.LEFT_BUMPER)){
+//            intakeSubsystem.start();
+//        }
+//        else {
+//            intakeSubsystem.stop();
+//        }
 
-        if (shooterSubsystem.getVelocity() >= 2170){ //2100 - 2150
+//        if (shooterSubsystem.getVelocity() >= ShooterConfig.conditional){ //2100 - 2150
+//            intakeSubsystem.start();
+//        }
+//        else {
+//            intakeSubsystem.stop();
+//        }
+        //- 20
+        double vel = shooterSubsystem.getVelocity();
+        double target = ShooterConfig.targetVelocity;
+
+        if(vel >= target-10){
             intakeSubsystem.start();
-        }
-        else {
+        } else {
             intakeSubsystem.stop();
         }
-        //if (shooterSubsystem.getVelocity() >= (ShooterConfig.targetVelocity - 20)) {
-        //    intakeSubsystem.start();
-        //}
-        //else {
-        //    intakeSubsystem.stop();
-        //}
+//        if (shooterSubsystem.getVelocity() >= (ShooterConfig.targetVelocity)) {
+//            intakeSubsystem.start();
+//        }
+//        else {
+//            intakeSubsystem.stop();
+//        }
         super.execute();
     }
 

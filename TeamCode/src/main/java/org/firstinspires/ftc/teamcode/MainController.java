@@ -129,7 +129,8 @@ public class MainController extends CommandOpMode {
         telemetry.addData("RX", chasisSusbystem.getOutPID());
         telemetry.addData("Shooter RPM", shooterSubsystem.getVelocity());
         telemetry.addData("Puerto del servo", intakeServoSubsystem.getPort());
-        telemetry.addData("Posición del servo", intakeServoSubsystem.getPosition());
+        telemetry.addData("Posición del servo Izquierdo", intakeServoSubsystem.getPositionLeft());
+        telemetry.addData("Posición del servo Derecho", intakeServoSubsystem.getPositionRight());
 
         follower.update();
         Drawing.drawRobot(follower.pose());

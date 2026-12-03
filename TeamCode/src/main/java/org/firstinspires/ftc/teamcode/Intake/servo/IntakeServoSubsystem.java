@@ -19,13 +19,17 @@ public class IntakeServoSubsystem extends SubsystemBase {
     }
 
     public void start(){
-        ServoGroup.set(0.0);
+        ServoGroup.set(0.125);
     }
     public void stop(){
         ServoGroup.set(0.6);
     }
-    public double getPosition(){
+    public double getPositionLeft(){
         return servoLeft.getRawPosition();
+    }
+
+    public double getPositionRight(){
+        return servoRight.getRawPosition();
     }
     public double getPort(){
         return servoLeft.getPortNumber();

@@ -24,6 +24,7 @@ import com.pedropathing.paths.Path;
 import com.pedropathing.paths.interpolator.Interpolator;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 
@@ -31,6 +32,7 @@ import org.firstinspires.ftc.teamcode.Camera.CamaraSubsystem;
 import org.firstinspires.ftc.teamcode.Intake.IntakeAutonomousCommand;
 import org.firstinspires.ftc.teamcode.Intake.IntakeCommand;
 import org.firstinspires.ftc.teamcode.Intake.IntakeSubsystem;
+import org.firstinspires.ftc.teamcode.Intake.servo.IntakeServoSubsystem;
 import org.firstinspires.ftc.teamcode.Shooter.ShooterAutonomousCommand;
 import org.firstinspires.ftc.teamcode.Shooter.ShooterCommand;
 import org.firstinspires.ftc.teamcode.Shooter.ShooterSubsystem;
@@ -52,6 +54,7 @@ public class BLUE_UP_ShootUp_IntakeFlower_ShootUp_Park extends OpMode {
   private CamaraSubsystem camaraSubsystem;
   private IntakeSubsystem intakeSubsystem;
   private ShooterSubsystem shooterSubsystem;
+  private IntakeServoSubsystem intakeServoSubsystem;
   private ShooterAutonomousCommand shooterAutonomousCommand;
   private IntakeAutonomousCommand intakeAutonomousCommand;
 
@@ -60,6 +63,7 @@ public class BLUE_UP_ShootUp_IntakeFlower_ShootUp_Park extends OpMode {
     CommandScheduler.getInstance().reset();
     intakeSubsystem = new IntakeSubsystem(hardwareMap);
     shooterSubsystem = new ShooterSubsystem(hardwareMap);
+    intakeServoSubsystem = new IntakeServoSubsystem(hardwareMap);
     shooterAutonomousCommand = new ShooterAutonomousCommand(shooterSubsystem, intakeSubsystem);
     intakeAutonomousCommand = new IntakeAutonomousCommand(intakeSubsystem, shooterSubsystem);
     camaraSubsystem = new CamaraSubsystem(hardwareMap, telemetry);
@@ -196,6 +200,7 @@ public class BLUE_UP_ShootUp_IntakeFlower_ShootUp_Park extends OpMode {
         break;
       case 10:
         intakeAutonomousCommand.schedule();
+        intakeServoSubsystem.start();
         follower.follow(paths.line2);
         setPathState(11);
         break;
@@ -251,6 +256,7 @@ public class BLUE_UP_ShootUp_IntakeFlower_ShootUp_Park extends OpMode {
       case 20:
         setPathState(21);
         shooterAutonomousCommand.schedule();
+        intakeServoSubsystem.stop();
         break;
       case 21:
         if (pathTimer.milliseconds() > 4000) {

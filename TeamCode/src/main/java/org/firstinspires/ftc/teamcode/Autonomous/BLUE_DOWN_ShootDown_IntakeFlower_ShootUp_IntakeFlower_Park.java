@@ -29,7 +29,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(
   name = "Primer y Segundo Tip",
-  group = "Autonomous"
+  group = "Autonomous" //mal
 )
 @Configurable // Panels
 public class BLUE_DOWN_ShootDown_IntakeFlower_ShootUp_IntakeFlower_Park

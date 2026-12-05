@@ -29,7 +29,7 @@ public class ShooterSubsystem extends SubsystemBase {
         shooterMotor2.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
         shooterMotor2.setRunMode(Motor.RunMode.RawPower);
 
-        pidController = new PIDController(ShooterConfig.kP, ShooterConfig.kI, ShooterConfig.kD);
+        pidController = new PIDFController(ShooterConfig.kP, ShooterConfig.kI, ShooterConfig.kD, ShooterConfig.kF);
     }
 
     public void setTargetVelocity(double tps) {

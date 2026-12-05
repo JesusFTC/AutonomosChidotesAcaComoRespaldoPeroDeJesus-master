@@ -18,6 +18,7 @@ public class ShooterCommand extends CommandBase {
         this.gamepadEx = gamepadEx;
         reverseIntake = new ElapsedTime();
         addRequirements(shooterSubsystem, intakeSubsystem);
+//        shooterSubsystem.disablePID();
     }
 
     @Override
@@ -39,21 +40,20 @@ public class ShooterCommand extends CommandBase {
 //            intakeSubsystem.stop();
 //        }
 
-//        if (shooterSubsystem.getVelocity() >= ShooterConfig.conditional){ //2100 - 2150
-//            intakeSubsystem.start();
-//        }
-//        else {
-//            intakeSubsystem.stop();
-//        }
-        //- 20
-        double vel = shooterSubsystem.getVelocity();
-        double target = ShooterConfig.targetVelocity;
-
-        if(vel >= target-10){
+        if (shooterSubsystem.getVelocity() >= ShooterConfig.conditional){ //2100 - 2150
             intakeSubsystem.start();
-        } else {
+        }
+        else {
             intakeSubsystem.stop();
         }
+        //- 20
+//        double target = ShooterConfig.targetVelocity;
+//
+//        if(vel >= target-10){
+//            intakeSubsystem.start();
+//        } else {
+//            intakeSubsystem.stop();
+//        }
 //        if (shooterSubsystem.getVelocity() >= (ShooterConfig.targetVelocity)) {
 //            intakeSubsystem.start();
 //        }

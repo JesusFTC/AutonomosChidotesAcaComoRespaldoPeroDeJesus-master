@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
-import com.qualcomm.hardware.dfrobot.HuskyLens;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
 import com.seattlesolvers.solverslib.command.InstantCommand;
@@ -14,7 +13,6 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.Camera.CamaraSubsystem;
 import org.firstinspires.ftc.teamcode.Chasis.ChasisCommand;
 import org.firstinspires.ftc.teamcode.Chasis.ChasisSusbystem;
-import org.firstinspires.ftc.teamcode.ChasisPruebas.ChasisPruebasCommand;
 import org.firstinspires.ftc.teamcode.ChasisPruebas.ChasisPruebasSubsystem;
 import org.firstinspires.ftc.teamcode.Intake.IntakeCommand;
 import org.firstinspires.ftc.teamcode.Intake.IntakeSubsystem;
@@ -26,7 +24,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.pedro.Drawing;
 
 @TeleOp
-public class MainController extends CommandOpMode {
+public class RobotContainer extends CommandOpMode {
 
     //----------------------------/Variables/----------------------
 
@@ -112,8 +110,13 @@ public class MainController extends CommandOpMode {
 
         //----------------------------/Servo FLOWER/----------------------
         new Trigger(() ->
-                driverController.getButton(GamepadKeys.Button.RIGHT_BUMPER)
-        ).whileActiveContinuous(new IntakeServoCommand(intakeServoSubsystem, driverController)
+                driverController.getButton(GamepadKeys.Button.DPAD_DOWN)
+        ).whenActive(new IntakeServoCommand(intakeServoSubsystem, driverController)
+        );
+
+        new Trigger(() ->
+                driverController.getButton(GamepadKeys.Button.DPAD_UP)
+        ).whenActive(new IntakeServoCommand(intakeServoSubsystem, driverController)
         );
     }
 

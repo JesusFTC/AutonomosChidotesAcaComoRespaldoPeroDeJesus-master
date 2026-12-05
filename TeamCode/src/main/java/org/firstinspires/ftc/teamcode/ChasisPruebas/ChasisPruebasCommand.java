@@ -20,7 +20,7 @@ public class ChasisPruebasCommand extends CommandBase {
 
     @Override
     public void execute() {
-        chasisSusbystem.potencia(controller.getLeftY(), controller.getRightY());
+        chasisSusbystem.potencia(controller.getLeftY(), controller.getRightX());
     }
 
     @Override

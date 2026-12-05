@@ -2,10 +2,12 @@ package org.firstinspires.ftc.teamcode.Intake.servo;
 
 import com.seattlesolvers.solverslib.command.CommandBase;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
+import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
 public class IntakeServoCommand extends CommandBase {
     private IntakeServoSubsystem servoSubsystem;
     GamepadEx gamepadEx;
+    boolean wasDown;
     public IntakeServoCommand(IntakeServoSubsystem servoSubsystem, GamepadEx gamepadEx){
         this.servoSubsystem = servoSubsystem;
         this.gamepadEx = gamepadEx;
@@ -19,7 +21,13 @@ public class IntakeServoCommand extends CommandBase {
 
     @Override
     public void execute() {
-        servoSubsystem.start();
+        if (gamepadEx.getButton(GamepadKeys.Button.DPAD_DOWN))
+        {
+            servoSubsystem.start();
+        }
+        else if (gamepadEx.getButton(GamepadKeys.Button.DPAD_UP)){
+            servoSubsystem.stop();
+        }
         super.execute();
     }
 

@@ -14,19 +14,18 @@ public class ShooterAutonomousCommand extends CommandBase {
         this.shooterSubsystem = shooterSubsystem;
         this.intakeSubsystem = intakeSubsystem;
         addRequirements(shooterSubsystem, intakeSubsystem);
+        shooterSubsystem.enablePID();
     }
 
     @Override
     public void initialize() {
         shooterSubsystem.start();
-
-
         super.initialize();
     }
 
     @Override
     public void execute() {
-        if (shooterSubsystem.getVelocity() >= 2170){ //2100 - 2150
+        if (shooterSubsystem.getVelocity() >= ShooterConfig.conditional){ //2100 - 2150
             intakeSubsystem.start();
         }
         else {
@@ -36,13 +35,13 @@ public class ShooterAutonomousCommand extends CommandBase {
     }
 
     @Override
-    public boolean isFinished() {
-        return false;
-    }
-
-    @Override
     public void end(boolean interrupted) {
         shooterSubsystem.stop();
         intakeSubsystem.stop();
+    }
+
+    @Override
+    public boolean isFinished() {
+        return false;
     }
 }
